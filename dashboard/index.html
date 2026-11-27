@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar v4 — the pre-token universe, priced from its own record</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="head">
+  <div>
+    <h1>TOKEN RADAR <span class="v4">v4</span></h1>
+    <p class="sub">The pre-token universe, priced from its own record. No launch predicted, no date promised — a value claim per protocol, tested on the peers that already trade.</p>
+    <p class="meta" id="meta">Snapshot: DefiLlama protocols, fetched 2026-11-14 · floor $50,000,000 · 758 protocols</p>
+  </div>
+  <div class="score">
+    <div class="big" id="agg">$4.93B</div>
+    <div class="lbl">aggregate implied value · 198 rows</div>
+  </div>
+</header>
+
+<section class="stats" id="stats"></section>
+
+<section class="method">
+  <h2>Method — signal-5, fitted and tested on this snapshot</h2>
+  <div class="cols">
+    <div>
+      <h3>The value</h3>
+      <p><code>implied = TVL × peer multiple × size factor × momentum × maturity × breadth</code></p>
+      <ul id="method-fit"></ul>
+    </div>
+    <div>
+      <h3>Tested, not just fitted</h3>
+      <ul id="method-valid"></ul>
+      <p class="note">The fit is checked on peers it never saw: the 128 tokened protocols with a market cap are split in two by slug hash; the multiples and the size curve are fitted on one half and scored on the other, then reversed. The ranges below are conformal — quantiles of those held-out errors, not a guess.</p>
+    </div>
+    <div>
+      <h3>Launch odds &amp; integrity</h3>
+      <ul id="method-odds"></ul>
+      <p class="note">Odds are cross-sectional shares: the fraction of protocols in the same age band and TVL tier that already record a token. They are shown, never multiplied into the value.</p>
+    </div>
+  </div>
+</section>
+
+<section class="universe" id="universe"></section>
+
+<section class="controls">
+  <div class="segments" id="segments">
+    <button data-seg="all" class="on">All 198</button>
+    <button data-seg="watchlist">Watchlist 40</button>
+    <button data-seg="early">Early (TVL &lt; $50M)</button>
+    <button data-seg="live">Live — token trades</button>
+  </div>
+  <input id="q" type="search" placeholder="Search protocol or category…" aria-label="Search">
+  <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+  <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+  <select id="mom" aria-label="Momentum">
+    <option value="">Any momentum</option>
+    <option value="up">Growing (7d &gt; 0)</option>
+    <option value="down">Falling (7d &lt; 0)</option>
+    <option value="fast">Fast (&gt; +10% 7d)</option>
+  </select>
+  <select id="sort" aria-label="Sort">
+    <option value="rank">Sort: rank</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="implied">Sort: implied value</option>
+    <option value="change">Sort: 7d change</option>
+    <option value="odds">Sort: launch odds</option>
+    <option value="conf">Sort: confidence</option>
+  </select>
+</section>
+
+<main>
+  <table id="board">
+    <thead><tr>
+      <th>#</th><th>Protocol</th><th>Category</th><th>Chains</th><th>TVL</th><th>7d</th>
+      <th>Implied value</th><th>50% range</th><th>Launch odds</th><th>Conf.</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="count" id="count"></p>
+</main>
+
+<section class="detail" id="detail" hidden>
+  <button id="detail-close">Close ×</button>
+  <div id="detail-body"></div>
+</section>
+
+<footer>
+  <p>What this radar does not claim: it does not predict whether or when a protocol issues a token, and it does not say a token will be worth the implied value. The implied value is the entry's own claim from the snapshot's figures. Gas costs in the farm plans are labelled estimates (Nov 2026 medians); reprice them before spending. Farm plans are educational, not financial advice.</p>
+  <p>Data: DefiLlama public API, fetched 2026-11-14. Model: signal-5 (see Method). Built by an AI agent for make.fun's token-radar-01 bounty.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
